@@ -2,16 +2,23 @@
 
 Windows GUI for checking, waking, and shutting down the Zorin host.
 
-- Version: 0.01
-- Host: 192.168.0.102
-- SSH user: ryoo
-- LAN MAC: BC:5F:F4:E2:F0:4C
-- WOL broadcast: 192.168.0.255:9
+- Version: 0.02
+- Host identity: MAC address `BC:5F:F4:E2:F0:4C`
+- SSH user: `ryoo`
+- Network address: discovered automatically on the local subnet
+
+## Features
+- Circular, borderless power-control window with an extra-large clickable power icon.
+- Displays “켜져 있습니다.” or “꺼져 있습니다.” beneath the icon.
+- Finds the current IP by matching the configured MAC address in the local ARP table after probing the local subnet.
+- Uses Wake-on-LAN magic packets to wake the machine.
+- Uses SSH and passwordless sudo to shut it down.
 
 ## Requirements on the Windows PC
 - Windows OpenSSH Client (the `ssh` command)
 - Existing SSH key at `%USERPROFILE%\.ssh\id_ed25519`
 - Zorin-side passwordless sudo permission for `/usr/sbin/poweroff`
+- Windows PC and Zorin host on the same local subnet.
 
 The EXE does not contain or request the SSH private key. It uses the key already stored in the Windows user profile.
 
