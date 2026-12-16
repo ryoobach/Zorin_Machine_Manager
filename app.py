@@ -8,7 +8,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox
 
-APP_VERSION = "0.02"
+APP_VERSION = "0.03"
 USER = "ryoo"
 MAC = "BC:5F:F4:E2:F0:4C"
 SSH_KEY = Path.home() / ".ssh" / "id_ed25519"
@@ -89,15 +89,15 @@ class Manager:
         self.host_ip = None
         self.busy = False
         self.online = None
-        root.title(f"졸린 머신 관리 v{APP_VERSION}")
+        root.title(f"Zorin Machine Manager v{APP_VERSION}")
         root.overrideredirect(True)
-        root.geometry("420x420")
+        root.geometry("210x210")
         root.configure(bg=TRANSPARENT)
         try:
             root.wm_attributes("-transparentcolor", TRANSPARENT)
         except tk.TclError:
             root.configure(bg=BG)
-        self.canvas = tk.Canvas(root, width=420, height=420, bg=TRANSPARENT,
+        self.canvas = tk.Canvas(root, width=210, height=210, bg=TRANSPARENT,
                                 highlightthickness=0, bd=0)
         self.canvas.pack(fill="both", expand=True)
         self.draw()
@@ -112,30 +112,27 @@ class Manager:
     def draw(self):
         c = self.canvas
         c.delete("all")
-        c.create_oval(8, 8, 412, 412, fill=BG, outline="#34485c", width=3)
-        c.create_text(210, 48, text="졸린 머신", fill="white",
-                      font=("맑은 고딕", 19, "bold"))
-        c.create_text(210, 76, text="ZORIN-MACHINE  ·  v" + APP_VERSION,
-                      fill=MUTED, font=("맑은 고딕", 9))
+        # Window, power control, and glyph share the exact same horizontal center.
+        c.create_oval(4, 4, 206, 206, fill=BG, outline="#34485c", width=2)
         color = GREEN if self.online else (RED if self.online is False else "#718096")
-        c.create_oval(90, 104, 330, 344, fill="#172b39", outline=color,
-                      width=5, tags=("power",))
-        # Extra-large power glyph, occupying most of the central control.
-        c.create_arc(135, 148, 285, 298, start=43, extent=274, style="arc",
-                     outline=color, width=18, tags=("power",))
-        c.create_line(210, 125, 210, 218, fill=color, width=19,
+        c.create_oval(48, 48, 162, 162, fill="#172b39", outline=color,
+                      width=3, tags=("power",))
+        # Compact power glyph, optically centered in the circular window.
+        c.create_arc(72, 73, 138, 139, start=43, extent=274, style="arc",
+                     outline=color, width=9, tags=("power",))
+        c.create_line(105, 58, 105, 105, fill=color, width=10,
                       capstyle=tk.ROUND, tags=("power",))
         status = "켜져 있습니다." if self.online else (
             "꺼져 있습니다." if self.online is False else "상태 확인 중…")
-        c.create_text(210, 367, text=status, fill=color,
-                      font=("맑은 고딕", 15, "bold"))
+        c.create_text(105, 174, text=status, fill=color,
+                      font=("맑은 고딕", 10, "bold"), tags=("status",))
         ip_text = self.host_ip if self.host_ip else "IP 자동 검색"
-        c.create_text(210, 390, text=ip_text, fill=MUTED,
-                      font=("맑은 고딕", 9))
-        c.create_text(370, 39, text="×", fill=MUTED,
-                      font=("맑은 고딕", 18, "bold"), tags=("close",))
-        c.create_text(50, 39, text="↻", fill=MUTED,
-                      font=("맑은 고딕", 17, "bold"), tags=("refresh",))
+        c.create_text(105, 191, text=ip_text, fill=MUTED,
+                      font=("맑은 고딕", 7), tags=("ip",))
+        c.create_text(185, 20, text="×", fill=MUTED,
+                      font=("맑은 고딕", 13, "bold"), tags=("close",))
+        c.create_text(25, 20, text="↻", fill=MUTED,
+                      font=("맑은 고딕", 12, "bold"), tags=("refresh",))
 
     def drag_start(self, event):
         self._drag_x = event.x
