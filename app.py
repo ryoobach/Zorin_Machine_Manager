@@ -8,7 +8,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox
 
-APP_VERSION = "0.03"
+APP_VERSION = "0.04"
 USER = "ryoo"
 MAC = "BC:5F:F4:E2:F0:4C"
 SSH_KEY = Path.home() / ".ssh" / "id_ed25519"
@@ -217,7 +217,7 @@ class Manager:
         if not self.host_ip:
             self.check_async()
             return
-        if not messagebox.askyesno("종료 확인", "졸린 머신을 종료하시겠습니까?"):
+        if not messagebox.askyesno("종료 확인", "Zorin Machine을 종료하시겠습니까?"):
             return
         if not SSH_KEY.exists():
             messagebox.showerror("SSH 키 없음", f"SSH 개인키를 찾을 수 없습니다.\n{SSH_KEY}")
