@@ -8,7 +8,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox
 
-APP_VERSION = "0.04"
+APP_VERSION = "0.05"
 USER = "ryoo"
 MAC = "BC:5F:F4:E2:F0:4C"
 SSH_KEY = Path.home() / ".ssh" / "id_ed25519"
@@ -129,6 +129,8 @@ class Manager:
         ip_text = self.host_ip if self.host_ip else "IP 자동 검색"
         c.create_text(105, 191, text=ip_text, fill=MUTED,
                       font=("맑은 고딕", 7), tags=("ip",))
+        c.create_text(105, 29, text="Zorin Machine", fill=MUTED,
+                      font=("Segoe UI", 8, "bold"), tags=("brand",))
         c.create_text(185, 20, text="×", fill=MUTED,
                       font=("맑은 고딕", 13, "bold"), tags=("close",))
         c.create_text(25, 20, text="↻", fill=MUTED,
