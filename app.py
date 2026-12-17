@@ -8,7 +8,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox
 
-APP_VERSION = "0.05"
+APP_VERSION = "0.06"
 USER = "ryoo"
 MAC = "BC:5F:F4:E2:F0:4C"
 SSH_KEY = Path.home() / ".ssh" / "id_ed25519"
@@ -91,13 +91,13 @@ class Manager:
         self.online = None
         root.title(f"Zorin Machine Manager v{APP_VERSION}")
         root.overrideredirect(True)
-        root.geometry("210x210")
+        root.geometry("210x250")
         root.configure(bg=TRANSPARENT)
         try:
             root.wm_attributes("-transparentcolor", TRANSPARENT)
         except tk.TclError:
             root.configure(bg=BG)
-        self.canvas = tk.Canvas(root, width=210, height=210, bg=TRANSPARENT,
+        self.canvas = tk.Canvas(root, width=210, height=250, bg=TRANSPARENT,
                                 highlightthickness=0, bd=0)
         self.canvas.pack(fill="both", expand=True)
         self.draw()
@@ -107,6 +107,7 @@ class Manager:
         self.canvas.tag_bind("power", "<Button-1>", self.power_click)
         self.canvas.tag_bind("close", "<Button-1>", lambda e: root.destroy())
         self.canvas.tag_bind("refresh", "<Button-1>", lambda e: self.check_async())
+        self.canvas.tag_bind("desktop", "<Button-1>", self.desktop_click)
         self.check_async()
 
     def draw(self):
@@ -114,6 +115,8 @@ class Manager:
         c.delete("all")
         # Window, power control, and glyph share the exact same horizontal center.
         c.create_oval(4, 4, 206, 206, fill=BG, outline="#34485c", width=2)
+        c.create_rectangle(42, 211, 168, 240, fill="#173b5b", outline="#398bd0", width=1, tags=("desktop",))
+        c.create_text(105, 225, text="▣  졸린데스크탑", fill="#8fc8ff", font=("맑은 고딕", 9, "bold"), tags=("desktop",))
         color = GREEN if self.online else (RED if self.online is False else "#718096")
         c.create_oval(48, 48, 162, 162, fill="#172b39", outline=color,
                       width=3, tags=("power",))
@@ -141,7 +144,7 @@ class Manager:
         self._drag_y = event.y
 
     def drag_move(self, event):
-        if "power" in self.canvas.gettags("current") or "close" in self.canvas.gettags("current") or "refresh" in self.canvas.gettags("current"):
+        if "power" in self.canvas.gettags("current") or "close" in self.canvas.gettags("current") or "refresh" in self.canvas.gettags("current") or "desktop" in self.canvas.gettags("current"):
             return
         x = self.root.winfo_pointerx() - self._drag_x
         y = self.root.winfo_pointery() - self._drag_y
@@ -149,6 +152,13 @@ class Manager:
 
     def click(self, event):
         pass
+
+    def desktop_click(self, event):
+        target = self.host_ip or "192.168.0.102"
+        try:
+            subprocess.Popen(["mstsc", f"/v:{target}:3389"])
+        except Exception as e:
+            messagebox.showerror("졸린데스크탑 연결 실패", str(e))
 
     def power_click(self, event):
         if self.busy:
