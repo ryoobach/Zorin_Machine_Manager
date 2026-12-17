@@ -8,7 +8,7 @@ import tkinter as tk
 from pathlib import Path
 from tkinter import messagebox
 
-APP_VERSION = "0.06"
+APP_VERSION = "0.07"
 USER = "ryoo"
 MAC = "BC:5F:F4:E2:F0:4C"
 SSH_KEY = Path.home() / ".ssh" / "id_ed25519"
@@ -91,13 +91,13 @@ class Manager:
         self.online = None
         root.title(f"Zorin Machine Manager v{APP_VERSION}")
         root.overrideredirect(True)
-        root.geometry("210x250")
+        root.geometry("210x210")
         root.configure(bg=TRANSPARENT)
         try:
             root.wm_attributes("-transparentcolor", TRANSPARENT)
         except tk.TclError:
             root.configure(bg=BG)
-        self.canvas = tk.Canvas(root, width=210, height=250, bg=TRANSPARENT,
+        self.canvas = tk.Canvas(root, width=210, height=210, bg=TRANSPARENT,
                                 highlightthickness=0, bd=0)
         self.canvas.pack(fill="both", expand=True)
         self.draw()
@@ -115,8 +115,13 @@ class Manager:
         c.delete("all")
         # Window, power control, and glyph share the exact same horizontal center.
         c.create_oval(4, 4, 206, 206, fill=BG, outline="#34485c", width=2)
-        c.create_rectangle(42, 211, 168, 240, fill="#173b5b", outline="#398bd0", width=1, tags=("desktop",))
-        c.create_text(105, 225, text="▣  졸린데스크탑", fill="#8fc8ff", font=("맑은 고딕", 9, "bold"), tags=("desktop",))
+        # Small monitor-only shortcut immediately beside the power control.
+        c.create_rectangle(170, 94, 194, 112, outline="#8fc8ff",
+                           fill="#173b5b", width=2, tags=("desktop",))
+        c.create_line(182, 113, 182, 118, fill="#8fc8ff", width=2,
+                      tags=("desktop",))
+        c.create_line(176, 119, 188, 119, fill="#8fc8ff", width=2,
+                      tags=("desktop",))
         color = GREEN if self.online else (RED if self.online is False else "#718096")
         c.create_oval(48, 48, 162, 162, fill="#172b39", outline=color,
                       width=3, tags=("power",))
