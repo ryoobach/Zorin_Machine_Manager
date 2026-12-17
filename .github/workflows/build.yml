@@ -21,7 +21,7 @@ jobs:
       - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: ZorinMachineManager-v0.06-windows
+          name: ZorinMachineManager-v0.07-windows
           path: dist/ZorinMachineManager.exe
           if-no-files-found: error
           retention-days: 30
